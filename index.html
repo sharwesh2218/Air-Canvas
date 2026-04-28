@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Canvas | Gesture-Controlled Writing</title>
+    <meta name="description" content="Write and draw in the air using your webcam and hand gestures. Powered by AI.">
+    <link rel="stylesheet" href="index.css">
+    <!-- MediaPipe dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="welcome-overlay">
+        <h1>Air Canvas</h1>
+        <p>Experience the future of digital art. Use your hand gestures to paint on a virtual canvas directly through your webcam.</p>
+        
+        <div class="gesture-hint">
+            <div class="hint-item">
+                <div class="hint-icon">✌️</div>
+                <span>Fingers Joined: <strong>Write</strong></span>
+            </div>
+            <div class="hint-item">
+                <div class="hint-icon">🤚</div>
+                <span>Fingers Apart: <strong>Move</strong></span>
+            </div>
+        </div>
+
+        <button class="start-btn" id="start-btn">Launch Experience</button>
+    </div>
+
+    <div id="app-container">
+        <div class="status">
+            <div class="dot" id="status-dot"></div>
+            <span id="status-text">Camera Off</span>
+        </div>
+
+        <div id="canvas-wrapper">
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="drawing-canvas"></canvas>
+            <canvas id="overlay-canvas"></canvas>
+        </div>
+
+        <div class="toolbar">
+            <div class="control-group">
+                <div class="color-dot active" style="background: #38bdf8;" data-color="#38bdf8"></div>
+                <div class="color-dot" style="background: #f472b6;" data-color="#f472b6"></div>
+                <div class="color-dot" style="background: #4ade80;" data-color="#4ade80"></div>
+                <div class="color-dot" style="background: #fbbf24;" data-color="#fbbf24"></div>
+                <div class="color-dot" style="background: #ffffff;" data-color="#ffffff"></div>
+            </div>
+
+
+
+            <div style="width: 1px; height: 1.5rem; background: var(--glass-border);"></div>
+
+            <div class="control-group" style="padding: 0 0.5rem;">
+                <input type="range" id="brush-size" min="2" max="50" value="5" style="width: 80px; accent-color: var(--accent);">
+            </div>
+
+            <div style="width: 1px; height: 1.5rem; background: var(--glass-border);"></div>
+
+            <div class="control-group">
+                <button class="tool-btn" id="clear-btn" title="Clear Canvas">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+                </button>
+                <button class="tool-btn" id="download-btn" title="Download Masterpiece">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

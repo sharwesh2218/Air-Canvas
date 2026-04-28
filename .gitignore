@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local config
+.vscode/
+.idea/
+*.log
